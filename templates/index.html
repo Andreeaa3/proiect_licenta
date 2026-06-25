@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SolarCheck{% endblock %}
+
+{% block content %}
+<div class="py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Photovoltaic Panel Health Monitoring</h1>
+
+        <p class="lead text-muted">Using Artificial Intelligence to detect anomalies and improve energy efficiency for your photovoltaic panels.</p>
+        
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register') }}" class ="btn btn-primary btn-lg px-5 mt-3 shadow">Get Started Now</a>
+        {% else %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-success  btn-lg px-5 mt-3 shadow">Go to Dashboard</a>
+        {% endif %}
+
+    </div>
+
+    <div class="row  g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3">
+                <div class="card-body">
+                    <div class="mb-3"><i class="fas fa-brain fa-2x text-primary"></i></div>
+                    <h3 class="h5 card-title">Smart Detection</h3>
+                    <p class="card-text text-muted">Our AI model identifies cracks, dust and other issues on your panels using ResNet architecture.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3">
+                <div class="card-body">
+                    <div class=" mb-3"><i class= "fas fa-file-alt fa-2x text-primary"></i></div>
+                    <h3 class="h5 card-title">Reports</h3>
+                    <p class="card-text text-muted" >Get confidence scores and clear analysis for every image uploaded instantly.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3">
+                <div class="card-body">
+
+                    <div class="mb-3"><i class="fas fa-bolt fa-2x text-primary"></i></div>
+                    <h3 class="h5 card-title">Efficiency</h3>
+                    <p class="card-text text-muted">Maintain peak performance by fixing issues before they escalate and lose energy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-5 bg-light rounded-3 px-4">
+        <h2 class="text-center mb-5">How It Works</h2> 
+
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">1</div>
+                <h4>Upload Photo</h4>
+                <p class="text-muted">Select a clear image of your photovoltaic panel from your device.</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">2</div>
+                <h4>AI Analysis</h4>
+                <p class="text-muted">Our ResNet model processes the image to detect any anomalies.</p>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">3</div>
+                <h4>View Report</h4>
+                <p class="text-muted">Get instant results with a confidence score and diagnosis.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

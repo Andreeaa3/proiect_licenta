@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Result - SolarCheck{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow border-0">
+            <div class="card-header bg-white border-0 pt-4 text-center"> 
+
+                <h2 class="fw-bold text-primary">Analysis Complete</h2>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <p class="text-uppercase small fw-bold text-muted mb-2">Uploaded Image</p>
+                    <img src="{{ url_for('static', filename='uploads/' + image_file) }}" alt="Solar Panel" class="img-fluid rounded shadow-sm border" style="max-height: 300px;">
+                </div>
+
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold h5 mb-0">Detection Status:</span>
+                        <span class="badge p-2 px-3 h6 mb-0 
+                            {% if result.lower() == 'clean' %}bg-success{% else %}bg-danger{% endif %}">
+                            {{ result | upper }}
+                        </span>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-bold">Confidence Level:</span>
+                            <span class="fw-bold">{{ confidence }}%</span>
+                        </div>
+                        <div class="progress" style="height: 12px;">
+                            <div class="progress-bar {% if confidence > 80 %}bg-success{% elif confidence > 50 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                 role="progressbar" 
+                                 style="width: {{ confidence }}%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-4">New Analysis</a>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg px-4">Back to Home</a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

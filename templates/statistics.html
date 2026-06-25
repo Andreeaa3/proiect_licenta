@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics - SolarCheck{% endblock %}
+
+{% block extra_styles %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h2 class="fw-bold mb-4 text-center text-md-start">Performance Insights</h2>
+    
+    <div id="data-holder" 
+         data-labels='{{ labels|tojson|safe }}' 
+         data-values='{{ values|tojson|safe }}' 
+         style="display: none;">
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-primary text-white h-100 d-flex align-items-center justify-content-center p-4">
+                <div class="text-center">
+                    <h3 class="h6 text-uppercase fw-bold opacity-75">Total Analyzed</h3>
+                    <div class="display-4 fw-bold">{{ total_scans }}</div>
+                    <i class="fas fa-microscope fa-3x mt-3 opacity-25"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8 text-center">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h3 class="h5 fw-bold mb-0">Categories Identified</h3>
+                </div>
+                <div class="card-body p-4 d-flex justify-content-center align-items-center">
+                    <div style="max-width: 400px; width: 100%;">
+                        <canvas id="healthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    const dataHolder = document.getElementById('data-holder');
+    const chartLabels = JSON.parse(dataHolder.getAttribute('data-labels'));
+    const chartValues = JSON.parse(dataHolder.getAttribute('data-values'));
+
+    const ctx = document.getElementById('healthChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                data: chartValues,
+                backgroundColor: [
+                    '#ffc107','#198754', '#fd7e14', '#dc3545', '#0dcaf0', '#6f42c1'
+                ],
+                hoverOffset: 15,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { 
+                    position: 'bottom',
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true,
+                        font: { size: 14 }
+                    }
+                }
+            },
+            cutout: '70%'
+        }
+    });
+</script>
+{% endblock %}
